@@ -267,6 +267,10 @@ class G1DeviceBundle:
                 self._plugins.append(StatePlugin(plugins_cfg["state"], namespace, executor, low_state=self._low_state))
                 print("[bundle] StatePlugin loaded")
 
+        if plugins_cfg.get("vision2pose", {}).get("enabled", False):
+            from vision2pose.card import VisionCard
+            self._plugins.append(VisionCard(cfg, namespace, executor, arm_client, self._low_state))
+
         if plugins_cfg.get("camera", {}).get("enabled", False):
             from device import RealSensePlugin
             camera_plugin = RealSensePlugin(plugins_cfg["camera"], namespace, executor)
@@ -496,7 +500,7 @@ def make_handler():
                 elif method == "tools/call":
                     name   = params.get("name", "")
                     args   = params.get("arguments") or {}
-                    if name in ('motion_control', 'teleop_control', 'g1_teaching', 'motion_speed_control'):
+                    if name in ('motion_control', 'teleop_control', 'g1_teaching', 'motion_speed_control', 'vision2pose'):
                         import ipaddress
                         if self.headers.get('Origin') or not ipaddress.ip_address(self.client_address[0]).is_loopback:
                             err(-32600, 'teleop control requires loopback')

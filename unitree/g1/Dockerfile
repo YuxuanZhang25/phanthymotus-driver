@@ -72,6 +72,7 @@ COPY trajectory.py trajectory_control.py playback_speed.py /work/
 COPY teaching.py /work/teaching.py
 COPY arm_stream.py low_state.py sdk_adapter.py motion_control.py teleop_control.py teleop_bus.py ros_spin.py /work/
 COPY motion/ /work/motion/
+COPY vision2pose/ /work/vision2pose/
 RUN python3 -c 'import sys, numpy, casadi, pinocchio; from pinocchio import casadi as cpin; assert sys.executable == "/usr/bin/python3"; assert numpy.__version__ == "2.2.6"; assert casadi.__version__ == "3.8.1"; assert pinocchio.__version__ == "4.1.0"; cpin.Model(pinocchio.buildSampleModelManipulator())'
 COPY servo_eef.py /work/servo_eef.py
 COPY test_slam_rpc.py /work/test_slam_rpc.py

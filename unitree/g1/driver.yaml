@@ -36,6 +36,7 @@ cards:
   - { name: imu,                    type: sensor }
   - { name: battery,                type: sensor }
   - { name: joints,                 type: sensor }
+  - { name: vision2pose,            type: processor }
   - { name: mainboard,              type: sensor }
   - { name: model,                  type: resource }
   - { name: camera_rgb,             type: sensor }

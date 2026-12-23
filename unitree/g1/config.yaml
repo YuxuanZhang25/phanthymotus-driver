@@ -102,6 +102,9 @@ plugins:
     max_rotation_residual: 0.05     # rad
   state:
     enabled: true
+  vision2pose:
+    enabled: true
+    allow_execution: false
   camera:
     enabled: true
     align_depth_to_color: true
